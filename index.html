@@ -23,6 +23,7 @@
   <meta name="twitter:image" content="https://cs.gl/images/cs-profile.jpeg">
 
   <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
@@ -78,6 +79,10 @@
         <li><a href="#teaching">Teaching</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
+      <button class="theme-toggle" type="button" hidden>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+      </button>
     </div>
   </nav>
 
@@ -102,11 +107,10 @@
     <section class="section" id="about">
       <h2>About</h2>
       <div class="section-body">
-        <p>I research security for smartphones, smart devices, and embedded systems, focusing on the hardware–software boundary that underpins them: trusted execution environments (TEEs), hardware-assisted security mechanisms, side-channel and fault-injection attacks, and the integrity of low-level software and firmware.</p>
-        <p>I am an Assistant Professor of Cyber Security at Durham University and a Visiting Lecturer at Newcastle University, United Kingdom. I am the author of <a href="https://link.springer.com/book/10.1007/978-3-031-55561-9" target="_blank" rel="noopener noreferrer"><em>Trusted Execution Environments</em></a> (Springer, 2024), the first comprehensive treatment of the field.</p>
-        <p>Prior to Durham, I was a Lecturer in Computer Science at Newcastle University and a Senior Research Fellow at the Information Security Group (ISG), Royal Holloway, University of London. I have also held applied research roles in industry, including at OneSpan's Innovation Centre in Cambridge and at Atom Bank.</p>
-        <p>I hold a Ph.D. from Royal Holloway, University of London, and a B.Sc. in Computer Science from Newcastle University. My full record is on <a href="https://scholar.google.com/citations?user=3V6gC5MAAAAJ&hl=en&oi=ao" target="_blank" rel="noopener noreferrer">Google Scholar</a> and <a href="https://dblp.org/pid/137/8855.html" target="_blank" rel="noopener noreferrer">DBLP</a>.</p>
-        <p>I also serve as an Associate Editor of the <em>Journal of Information Security and Applications</em>, a member of the UKRI/EPSRC Peer Review College, and a programme committee member for several international security conferences (see <a href="#service">Service</a>).</p>
+        <p>I am an Assistant Professor of Cyber Security at Durham University, United Kingdom, based within the Department of Computer Science. I'm also a Visiting Lecturer at Newcastle University.</p>
+        <p>My research centres broadly around the security of smartphones, smart devices, and embedded systems. I'm particularly interested in what happens at the boundary between hardware and software: trusted execution environments (TEEs), side-channel and fault injection attacks, and whether we can trust the low-level software and firmware that everything else is built upon. I also co-authored <a href="https://link.springer.com/book/10.1007/978-3-031-55561-9" target="_blank" rel="noopener noreferrer"><em>Trusted Execution Environments</em></a> (Springer, 2024), the first comprehensive book on the topic.</p>
+        <p>Prior to this, I was a Lecturer in Computer Science at Newcastle University, and a Senior Research Fellow at the Information Security Group (ISG) at Royal Holloway, University of London. I've also worked in industry: at Atom Bank, the UK's first mobile bank; and at OneSpan, based at their Innovation Centre in Cambridge, where I worked on the design and implementation of privacy-enhancing technologies.</p>
+        <p>I hold a Ph.D. from Royal Holloway, University of London, and a B.Sc. in Computer Science from Newcastle University. My papers can be found on my <a href="./publications.html">Publications</a> page, or on <a href="https://scholar.google.com/citations?user=3V6gC5MAAAAJ&hl=en&oi=ao" target="_blank" rel="noopener noreferrer">Google Scholar</a> and <a href="https://dblp.org/pid/137/8855.html" target="_blank" rel="noopener noreferrer">DBLP</a>.</p>
       </div>
     </section>
 
@@ -116,50 +120,55 @@
         <ul class="news-list">
           <li>
             <span class="news-new">New</span>
-            New papers: <em>SABLE</em> in IEEE Embedded Systems Letters, <em>D2PGU</em> in IEEE Transactions on Mobile Computing, and preprints <em>SensorGuard-RV</em> (RISC-V sensor data protection) and <em>KS-CFA</em> (control-flow attestation against control-flow bending). See <a href="publications.html">publications</a>.
+            I'll be serving on the Programme Committee of ESORICS 2027.
           </li>
           <li>
             <span class="news-new">New</span>
-            Invited to the Programme Committee of <a href="https://esorics2026.compute.dtu.dk/" target="_blank" rel="noopener noreferrer">ESORICS 2026</a>.
+            I'll be serving on the Programme Committee of <a href="https://wistp2027.roc.cnam.fr" target="_blank" rel="noopener noreferrer">WISTP 2027</a>.
           </li>
           <li>
             <span class="news-new">New</span>
-            New paper accepted in IEEE Transactions on Dependable and Secure Computing: <em>Malware Patching Strategies in Edge Intelligence IoT Systems: A Differential Games Approach with Spiking Neural Networks</em>.
+            We have some new papers out: <em>SABLE</em> in IEEE Embedded Systems Letters, and <em>D2PGU</em> in IEEE Transactions on Mobile Computing. There are also two new preprints: <em>SensorGuard-RV</em>, on protecting sensor data on RISC-V devices, and <em>KS-CFA</em>, on control-flow attestation against control-flow bending attacks. You can find them all on my <a href="publications.html">Publications</a> page.
           </li>
           <li>
-            <span class="news-new">New</span>
-            Appointed Associate Editor of the <a href="https://www.sciencedirect.com/journal/journal-of-information-security-and-applications" target="_blank" rel="noopener noreferrer">Journal of Information Security and Applications</a>.
+            I've been invited to serve on the Programme Committee of <a href="https://esorics2026.compute.dtu.dk/" target="_blank" rel="noopener noreferrer">ESORICS 2026</a>.
           </li>
           <li>
-            In January 2026, I joined Durham University as an Assistant Professor of Computer Science.
+            Our paper on malware patching strategies for edge intelligence IoT systems, using differential games and spiking neural networks, has been accepted to IEEE Transactions on Dependable and Secure Computing.
           </li>
           <li>
-            Joined the Editorial Board of <a href="https://www.nature.com/srep/" target="_blank" rel="noopener noreferrer">Scientific Reports (Nature)</a>.
+            I am now an Associate Editor at the <a href="https://www.sciencedirect.com/journal/journal-of-information-security-and-applications" target="_blank" rel="noopener noreferrer">Journal of Information Security and Applications</a>.
+          </li>
+          <li>
+            In January 2026, I joined Durham University as an Assistant Professor.
+          </li>
+          <li>
+            I've joined the Editorial Board of <a href="https://www.nature.com/srep/" target="_blank" rel="noopener noreferrer">Scientific Reports (Nature)</a>.
           </li>
         </ul>
         <details>
           <summary>Earlier news</summary>
           <ul class="news-list">
             <li>
-              New paper on control-flow attestation in <em>Computers &amp; Security</em> — the first comprehensive look at using control-flow information for building trust in a target platform. <a href="https://www.sciencedirect.com/science/article/pii/S0167404824005601" target="_blank" rel="noopener noreferrer">Read the paper.</a>
+              New paper on control-flow attestation in <em>Computers &amp; Security</em>. We present the first comprehensive look at using control-flow information for building trust in a target platform. You can read the paper <a href="https://www.sciencedirect.com/science/article/pii/S0167404824005601" target="_blank" rel="noopener noreferrer">here</a>.
             </li>
             <li>
-              New Python package on multi-set hashing: <a href="https://pypi.org/project/pymsh/" target="_blank" rel="noopener noreferrer">pymsh</a>, implementing schemes by <a href="https://www.iacr.org/cryptodb/data/paper.php?pubkey=151" target="_blank" rel="noopener noreferrer">Clarke et al. (Asiacrypt '03)</a>.
+              I have a new Python package on multi-set hashing, <a href="https://pypi.org/project/pymsh/" target="_blank" rel="noopener noreferrer">pymsh</a>, which implements the schemes by <a href="https://www.iacr.org/cryptodb/data/paper.php?pubkey=151" target="_blank" rel="noopener noreferrer">Clarke et al. (Asiacrypt '03)</a>.
             </li>
             <li>
-              Awarded Fellowship (FHEA) from the <a href="https://www.advance-he.ac.uk/" target="_blank" rel="noopener noreferrer">Higher Education Academy</a> in recognition of high-quality teaching and support for student experience.
+              I've been awarded Fellowship (FHEA) status from the <a href="https://www.advance-he.ac.uk/" target="_blank" rel="noopener noreferrer">Higher Education Academy</a> in recognition of high-quality teaching and support for student experience.
             </li>
             <li>
-              Co-investigator of one of <a href="https://www.ncsc.gov.uk/information/academic-centres-excellence-cyber-security-research" target="_blank" rel="noopener noreferrer">NCSC's Academic Centres of Excellence in Cyber Security Research (ACE-CSR)</a> at Newcastle.
+              At Newcastle, I've been a co-investigator of one of <a href="https://www.ncsc.gov.uk/information/academic-centres-excellence-cyber-security-research" target="_blank" rel="noopener noreferrer">NCSC's Academic Centres of Excellence in Cyber Security Research (ACE-CSR)</a>, which recognise internationally leading cyber security research.
             </li>
             <li>
-              Our project <a href="https://gow.epsrc.ukri.org/NGBOViewGrant.aspx?GrantRef=EP/Y030168/1" target="_blank" rel="noopener noreferrer">Chameleon</a> has been funded by EPSRC (~£1m) — developing a security-enhanced CPU platform that binds functional units to the device's environment, in collaboration with Essex and Manchester.
+              Our project, <a href="https://gow.epsrc.ukri.org/NGBOViewGrant.aspx?GrantRef=EP/Y030168/1" target="_blank" rel="noopener noreferrer">Chameleon</a>, has been funded by EPSRC (~£1m). Here, we're tying CPU execution to environmental attributes, developing methods to prevent physical attacks that 'brick' the device when it's (physically) perturbed post-deployment.
             </li>
             <li>
-              <a href="https://www.computer.org/csdl/journal/tq/5555/01/10278225/1R9IPHlsu2Y" target="_blank" rel="noopener noreferrer">Firmware-level side-channel attacks on Android published in IEEE TDSC</a>: we show that sensor multiplexing can create covert channels that bypass the Android permissions system entirely.
+              Our work on <a href="https://www.computer.org/csdl/journal/tq/5555/01/10278225/1R9IPHlsu2Y" target="_blank" rel="noopener noreferrer">new firmware-level side-channel attacks on Android devices</a> has been published in IEEE Transactions on Dependable and Secure Computing. We show that the way sensor measurements are distributed to multiple applications can expose some quite nasty attacks which are difficult to rectify. Namely, attackers can create covert channels that completely bypass the Android permissions system, as well as identify types of sensor-enabled applications.
             </li>
             <li>
-              <a href="https://ieeexplore.ieee.org/document/9969153/" target="_blank" rel="noopener noreferrer">Black-box function recognition using hardware performance counters accepted in IEEE Transactions on Computers</a>. We show HPCs can be used for vulnerability detection, TEE interrogation, and high-accuracy function fingerprinting. <a href="./papers/Shepherd_Investigating_Black-box_Function_Recognition_HPCs.pdf">Paper PDF.</a>
+              Our work on <a href="https://ieeexplore.ieee.org/document/9969153/" target="_blank" rel="noopener noreferrer">recognising black-box functions using hardware performance counters (HPCs)</a> was accepted to IEEE Transactions on Computers. We show that HPCs on mainstream processors can be used as a side-channel for vulnerability detection (using OpenSSL as a use case), interrogating trusted execution environments (using OP-TEE and Arm TrustZone), and general function fingerprinting with high accuracy. The paper can be read <a href="./papers/Shepherd_Investigating_Black-box_Function_Recognition_HPCs.pdf">here</a>.
             </li>
             <li>
               In January 2023, I joined Newcastle University as a Lecturer in Computer Science.
@@ -177,7 +186,7 @@
             <img class="book-cover" width="130" src="./images/tee_book.jpg" alt="Trusted Execution Environments — Book Cover">
           </a>
           <div>
-            <p>I'm pleased to announce <a href="https://link.springer.com/book/10.1007/978-3-031-55561-9" target="_blank" rel="noopener noreferrer"><em>Trusted Execution Environments</em></a>, published by Springer. We take a holistic view of TEEs — covering OS-level controls, containers, secure elements, the Trusted Platform Module (TPM), and modern technologies including Arm TrustZone, AMD SEV, and Intel SGX and TDX.</p>
+            <p>Our book, <a href="https://link.springer.com/book/10.1007/978-3-031-55561-9" target="_blank" rel="noopener noreferrer"><em>Trusted Execution Environments</em></a>, is published by Springer. We take a holistic view of TEEs, looking at operating system-level controls, containers and secure elements, those based on the Trusted Platform Module (TPM), and modern technologies such as Arm TrustZone, AMD SEV, and Intel SGX and TDX. It's available from various retailers:</p>
             <p class="rating">★ 5.0 · <a href="https://www.amazon.co.uk/Trusted-Execution-Environments-Carlton-Shepherd/dp/3031555600" target="_blank" rel="noopener noreferrer">4 reviews on Amazon</a></p>
             <ul class="links">
               <li><a href="https://link.springer.com/book/10.1007/978-3-031-55561-9" target="_blank" rel="noopener noreferrer">Springer</a></li>
@@ -200,12 +209,12 @@
           <li>
             <h3><a href="https://gow.epsrc.ukri.org/NGBOViewGrant.aspx?GrantRef=EP/Y030168/1" target="_blank" rel="noopener noreferrer">Chameleon: Dynamic Device-Unique Confidentiality and Fingerprinting</a></h3>
             <p class="meta">Co-I · EPSRC (EP/Y030168/1) · 2024–2027 · £783,319 total (~£250k Newcastle)</p>
-            <p>Developing a security-enhanced CPU platform that binds functional units to the device's environment, in collaboration with the University of Essex, University of Manchester, and aerospace and security industry partners.</p>
+            <p>We are developing a new security-enhanced CPU platform that binds functional units to the device's environment. This project is in collaboration with colleagues from the University of Essex and University of Manchester, with partners from aerospace and security.</p>
           </li>
           <li>
             <h3>Tensorcrypt: Democratising Encrypted Data Analytics</h3>
             <p class="meta">PI · Innovate UK / UKRI, CyberASAP · Apr 2021–Feb 2022 · £73,740</p>
-            <p>Proof-of-concept privacy-preserving machine learning platform for collaborative analytics in sensitive domains such as transaction fraud.</p>
+            <p>This project developed a new, proof-of-concept privacy-preserving machine learning platform to allow organisations to jointly analyse data in sensitive domains (e.g. transaction fraud).</p>
           </li>
         </ul>
       </div>
@@ -214,25 +223,24 @@
     <section class="section" id="collaboration">
       <h2>Collaboration &amp; Consultancy</h2>
       <div class="section-body">
-        <p><strong>Prospective Ph.D. students and collaborators.</strong> I welcome enquiries from prospective Ph.D. students and academic and industry collaborators working on trusted execution, mobile and embedded security, hardware security, and side-channel and fault-injection analysis. A short note on your interests and background is the best place to start.</p>
-        <p><strong>Industry &amp; consultancy.</strong> I have previously undertaken consulting work and am open to selective advisory engagements and industry collaborations. Areas of expertise include mobile device security, operating systems, trusted execution environments, and security architecture. Please get in touch to discuss scope.</p>
+        <p><strong>Ph.D. students and collaborators.</strong> If you are interested in pursuing a Ph.D., project, or collaboration on trusted execution, mobile and embedded security, hardware security, or side-channel and fault injection attacks, then please reach out. A short note about your background and what you'd like to work on is the best place to start.</p>
+        <p><strong>Industry and consultancy.</strong> I've done consulting work in the past, and I'm open to hearing about new projects and collaborations with industry. I can help with mobile device security, operating systems, TEEs, and security architecture. Get in touch and we can discuss what you need.</p>
       </div>
     </section>
 
     <section class="section" id="media">
       <h2>Media &amp; Press</h2>
       <div class="section-body">
-        <p>I am available to comment for journalists and media organisations on mobile and smart-device security, the Internet of Things, trusted execution and hardware security, payment and NFC security, and the security implications of AI. For timely requests, email is the fastest route — please include your outlet and deadline.</p>
-        <p>Contact: <a href="mailto:carlton.g.shepherd@durham.ac.uk">carlton.g.shepherd@durham.ac.uk</a></p>
+        <p>I'm happy to speak to journalists about mobile and smart device security, the Internet of Things, trusted execution and hardware security, payments and NFC, and the security implications of AI. Email is the quickest way to reach me, at <a href="mailto:carlton.g.shepherd@durham.ac.uk">carlton.g.shepherd@durham.ac.uk</a>. Please mention your outlet and deadline.</p>
       </div>
     </section>
 
     <section class="section" id="service">
       <h2>Service</h2>
       <div class="section-body">
-        <p>Programme Committee member for <a href="https://esorics2026.compute.dtu.dk/" target="_blank" rel="noopener noreferrer">ESORICS 2026</a>, <a href="https://securecomm.eai-conferences.org/2026/" target="_blank" rel="noopener noreferrer">SecureComm 2026</a>, <a href="https://ifipsec.org/" target="_blank" rel="noopener noreferrer">IFIP SEC 2026</a>, <a href="https://sec2025.um.si/" target="_blank" rel="noopener noreferrer">IFIP SEC 2025</a>, <a href="https://ifipsec2024.co.uk" target="_blank" rel="noopener noreferrer">IFIP SEC 2024</a>, and <a href="https://symposium.tas.ac.uk/2024/" target="_blank" rel="noopener noreferrer">ACM TAS 2024</a>.</p>
-        <p>I am a member of the <a href="https://www.ukri.org/councils/epsrc/guidance-for-applicants/find-reviewers-and-panel-members/epsrc-peer-review-college/" target="_blank" rel="noopener noreferrer">UKRI/EPSRC Peer Review College</a> and have served as a grant reviewer for several international funding agencies.</p>
-        <p>I regularly review for many leading journals in security, systems, and related areas, including:</p>
+        <p>I'm on the Programme Committees of ESORICS 2027 and <a href="https://wistp2027.roc.cnam.fr" target="_blank" rel="noopener noreferrer">WISTP 2027</a>, and I've previously been a member for <a href="https://esorics2026.compute.dtu.dk/" target="_blank" rel="noopener noreferrer">ESORICS 2026</a>, <a href="https://securecomm.eai-conferences.org/2026/" target="_blank" rel="noopener noreferrer">SecureComm 2026</a>, <a href="https://ifipsec.org/" target="_blank" rel="noopener noreferrer">IFIP SEC 2026</a>, <a href="https://sec2025.um.si/" target="_blank" rel="noopener noreferrer">IFIP SEC 2025</a>, <a href="https://ifipsec2024.co.uk" target="_blank" rel="noopener noreferrer">IFIP SEC 2024</a>, and <a href="https://symposium.tas.ac.uk/2024/" target="_blank" rel="noopener noreferrer">ACM TAS 2024</a>.</p>
+        <p>I'm a member of the <a href="https://www.ukri.org/councils/epsrc/guidance-for-applicants/find-reviewers-and-panel-members/epsrc-peer-review-college/" target="_blank" rel="noopener noreferrer">UKRI/EPSRC Peer Review College</a> and have reviewed grants for several international funding agencies.</p>
+        <p>I am also an Associate Editor at the <em>Journal of Information Security and Applications</em>, on the Editorial Board of <em>Scientific Reports</em>, and a regularly invited reviewer for many journals, including:</p>
         <ul class="two-col-list">
           <li><a href="https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=10206" target="_blank" rel="noopener noreferrer">IEEE Trans. Information Forensics &amp; Security</a></li>
           <li><a href="https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=8858" target="_blank" rel="noopener noreferrer">IEEE Trans. Dependable &amp; Secure Computing</a></li>
@@ -288,8 +296,7 @@
     <section class="section" id="contact">
       <h2>Contact</h2>
       <div class="section-body">
-        <p>Email: <a href="mailto:carlton.g.shepherd@durham.ac.uk">carlton.g.shepherd@durham.ac.uk</a></p>
-        <p>Find me on <a href="https://twitter.com/carltonshep" target="_blank" rel="noopener noreferrer">X/Twitter (@carltonshep)</a>, <a href="https://www.linkedin.com/in/carltonshepherd/" target="_blank" rel="noopener noreferrer">LinkedIn</a>, <a href="https://scholar.google.com/citations?user=3V6gC5MAAAAJ&hl=en&oi=ao" target="_blank" rel="noopener noreferrer">Google Scholar</a>, and <a href="https://dblp.org/pid/137/8855.html" target="_blank" rel="noopener noreferrer">DBLP</a>.</p>
+        <p>I can be found on <a href="https://twitter.com/carltonshep" target="_blank" rel="noopener noreferrer">X/Twitter (@carltonshep)</a>, <a href="https://www.linkedin.com/in/carltonshepherd/" target="_blank" rel="noopener noreferrer">LinkedIn</a>, <a href="https://scholar.google.com/citations?user=3V6gC5MAAAAJ&hl=en&oi=ao" target="_blank" rel="noopener noreferrer">Google Scholar</a>, and <a href="https://dblp.org/pid/137/8855.html" target="_blank" rel="noopener noreferrer">DBLP</a>, and by email at <a href="mailto:carlton.g.shepherd@durham.ac.uk">carlton.g.shepherd@durham.ac.uk</a>.</p>
       </div>
     </section>
 
