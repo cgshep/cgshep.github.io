@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Keep Off the Grass</title>
+<meta name="description" content="A short 3D survival game. You are locked in a walled garden at night, and the plants come for anything that gives off light.">
+<link rel="canonical" href="https://cs.gl/keep-off-the-grass/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Keep Off the Grass">
+<meta property="og:description" content="A short 3D survival game. You are locked in a walled garden at night, and the plants come for anything that gives off light.">
+<meta property="og:url" content="https://cs.gl/keep-off-the-grass/">
+<meta property="og:image" content="https://cs.gl/keep-off-the-grass/card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#05080e">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@500;600;700&family=Nothing+You+Could+Do&display=swap" rel="stylesheet">
+<style>
+/* Plan: the picture is the game; the lettering is British park signage. Night blue-black ground, enamel white, cast-sign green, lantern amber. */
+:root{--night:#05080e;--enamel:#ece7d8;--green:#17382b;--amber:#ffb454;--t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px);--l:env(safe-area-inset-left,0px);--r:env(safe-area-inset-right,0px)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:var(--night)}
+body{color-scheme:dark;color:var(--enamel);font:500 17px/1.4 Cabin,"Gill Sans","Gill Sans MT",sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none}
+#c,#pad{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* in play */
+#hud{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .5s;text-shadow:0 1px 3px #000,0 0 14px rgba(0,0,0,.7)}
+.playing #hud{opacity:1}.playing #hud button{pointer-events:auto}
+#top{position:absolute;left:calc(18px + var(--l));top:calc(16px + var(--t));display:grid;gap:7px}
+#pips{display:flex;gap:6px}#pips i{width:9px;height:22px;border-radius:2px;border:1.5px solid rgba(236,231,216,.55);background:rgba(5,8,14,.35)}#pips i.on{background:linear-gradient(#d9a24a 0 22%,#efe9da 22% 78%,#d9a24a 78%);border-color:#efe9da}
+#goal{font-size:18px;font-weight:600}#way{display:flex;align-items:center;gap:8px;font-size:15px;color:#d8d3c3}#way svg{width:18px;height:18px;transform:rotate(var(--a,0rad));filter:drop-shadow(0 1px 2px #000)}#way b{font-weight:600}
+#hp{position:absolute;left:0;right:0;bottom:calc(10px + var(--b));height:3px;width:120px;margin:auto;background:rgba(236,231,216,.18);border-radius:2px;overflow:hidden}#hp::after{content:"";position:absolute;inset:0;background:var(--enamel);transform-origin:left;transform:scaleX(calc(var(--hp,4)/4));transition:transform .3s,background .3s}.weak #hp::after{background:#ff5a36}
+#bMenu{position:absolute;right:calc(10px + var(--r));top:calc(8px + var(--t));width:48px;height:48px;display:grid;place-items:center}#bMenu svg{width:22px}
+.act{position:absolute;display:grid;place-items:center;border-radius:50%;background:rgba(8,12,18,.42);border:2px solid rgba(236,231,216,.42);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);transition:background .15s,border-color .15s,transform .08s}.act:active{transform:scale(.93)}.act svg{width:56%;fill:none;stroke:var(--enamel);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 2px #000)}
+#bCut{width:88px;height:88px;right:calc(22px + var(--r));bottom:calc(34px + var(--b))}#bTorch{width:60px;height:60px;right:calc(120px + var(--r));bottom:calc(30px + var(--b))}#bLamp{width:60px;height:60px;right:calc(36px + var(--r));bottom:calc(136px + var(--b))}
+#bTorch.on{background:rgba(255,180,84,.30);border-color:var(--amber)}#bLamp b{position:absolute;right:-3px;top:-5px;min-width:22px;height:22px;border-radius:11px;background:var(--enamel);color:#10151c;font:700 14px/22px Cabin,sans-serif;text-align:center;text-shadow:none}#bLamp.none{opacity:.4}
+#bCut.now{background:rgba(200,40,18,.55);border-color:#ffd9c9;animation:now .5s infinite alternate}@keyframes now{to{transform:scale(1.10)}}
+#stick{position:absolute;left:0;top:0;width:0;height:0;opacity:0;transition:opacity .15s}#stick.on{opacity:1}#stick::before{content:"";position:absolute;width:118px;height:118px;left:-59px;top:-59px;border-radius:50%;border:2px solid rgba(236,231,216,.35);background:rgba(8,12,18,.25)}#stick.run::before{border-color:var(--amber)}#stick i{position:absolute;width:50px;height:50px;left:-25px;top:-25px;border-radius:50%;background:rgba(236,231,216,.62)}
+#rest{position:absolute;left:calc(40px + var(--l));bottom:calc(46px + var(--b));width:96px;height:96px;border-radius:50%;border:2px dashed rgba(236,231,216,.20)}#stick.on~#rest{opacity:0}
+#hint{font-weight:600;position:absolute;left:50%;bottom:calc(250px + var(--b));width:min(84vw,400px);transform:translate(-50%,8px);text-align:center;font-size:20px;line-height:1.25;opacity:0;transition:opacity .35s,transform .35s;text-wrap:balance}#hint.on{opacity:1;transform:translate(-50%,0)}
+#work{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:10px;opacity:0;transition:opacity .15s;font-size:17px}#work.on{opacity:1}#work i{width:64px;height:64px;border-radius:50%;background:conic-gradient(var(--amber) calc(var(--p,0)*360deg),rgba(236,231,216,.20) 0);-webkit-mask:radial-gradient(closest-side,transparent 78%,#000 80%);mask:radial-gradient(closest-side,transparent 78%,#000 80%)}
+#note{position:absolute;left:50%;top:calc(112px + var(--t));width:min(78vw,310px);padding:18px 20px 20px;transform:translate(-50%,-14px) rotate(-2.2deg);opacity:0;background:linear-gradient(174deg,#d9cba8,#bfae86);color:#272430;text-shadow:none;border-radius:3px;box-shadow:0 10px 30px rgba(0,0,0,.6),inset 0 0 30px rgba(90,66,28,.35);transition:opacity .4s,transform .4s;font:400 21px/1.35 "Nothing You Could Do","Bradley Hand",cursive}#note.on{opacity:1;transform:translate(-50%,0) rotate(-1.4deg)}#note::before{content:"";position:absolute;left:50%;top:7px;width:7px;height:7px;border-radius:50%;background:#1b150c;transform:translateX(-50%)}
+.keys #rest,.keys #stick{display:none}.keys .act{width:52px!important;height:52px!important}.keys #bCut{right:calc(22px + var(--r));bottom:calc(24px + var(--b))}.keys #bTorch{right:calc(84px + var(--r));bottom:calc(24px + var(--b))}.keys #bLamp{right:calc(146px + var(--r));bottom:calc(24px + var(--b))}.keys #hint{bottom:calc(120px + var(--b))}
+#warn{position:absolute;left:50%;top:50%;width:min(88vw,64vh);aspect-ratio:1;transform:translate(-50%,-50%) rotate(var(--w,0rad));opacity:0;transition:opacity .18s;border-radius:50%;background:conic-gradient(from -24deg,transparent,#ff5a2c 12deg 36deg,transparent 48deg);-webkit-mask:radial-gradient(closest-side,transparent 88%,#000 91%);mask:radial-gradient(closest-side,transparent 88%,#000 91%)}#warn.on{opacity:.95}
+/* screens */
+.screen{position:fixed;inset:0;display:grid;opacity:0;pointer-events:none;transition:opacity .7s;padding:calc(20px + var(--t)) calc(22px + var(--r)) calc(26px + var(--b)) calc(22px + var(--l))}.screen.on{opacity:1}.screen.on button,.screen.on input,.screen.on .scrolls{pointer-events:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.plate{min-height:56px;padding:0 34px;font-weight:700;letter-spacing:.01em;border-radius:9px;background:var(--green);color:var(--enamel);font-size:22px;box-shadow:inset 0 0 0 3px var(--green),inset 0 0 0 5px var(--enamel),0 8px 26px rgba(0,0,0,.55);transition:transform .1s}.plate:active{transform:scale(.97)}.plain{min-height:46px;padding:0 14px;font-size:17px;text-shadow:0 1px 4px #000}
+#title{align-content:end;justify-items:center;gap:10px;text-align:center;background:linear-gradient(transparent 60%,rgba(5,8,14,.78))}#title p{font-size:16px;color:#d5d0c1;text-shadow:0 1px 4px #000;max-width:30ch;text-wrap:balance}
+#intro{place-items:end center;padding-bottom:calc(16vh + var(--b));background:linear-gradient(transparent 40%,rgba(5,8,14,.82));text-align:center}#intro p{max-width:26ch;font-size:clamp(21px,5.6vw,27px);line-height:1.28;text-wrap:balance;opacity:0;transition:opacity .5s;text-shadow:0 1px 6px #000}#intro p.on{opacity:1}
+#dead,#end{align-content:center;justify-items:center;gap:16px;text-align:center}#dead h2,#end h2{font-weight:700;font-size:clamp(30px,8.4vw,46px);line-height:1.08;max-width:15ch;text-wrap:balance}#dead p,#end p{max-width:30ch;color:#d5d0c1}
+#end{align-content:end;background:linear-gradient(transparent 20%,rgba(5,8,14,.72) 75%)}#end dl{display:flex;flex-wrap:wrap;gap:6px 26px;justify-content:center;margin:2px 0 8px}#end dl div{display:grid}#end dt{font-size:14px;color:#bdb8a9}#end dd{margin:0;font-size:24px}
+#menu{align-content:center;justify-items:stretch;background:rgba(5,8,14,.80);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}#menu>div{width:min(100%,360px);margin:auto;display:grid;gap:16px;max-height:100%;overflow-y:auto;touch-action:pan-y}#menu h2{font-weight:700;font-size:30px;line-height:1.1}#menu .row{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:46px;border-top:1px solid rgba(236,231,216,.18);padding-top:10px}#pic{display:flex;gap:4px}#pic button,#bSound{min-height:44px;padding:0 13px;border-radius:7px;background:rgba(236,231,216,.09)}#pic button[aria-pressed=true],#bSound[aria-pressed=true]{background:var(--enamel);color:#10151c}#menu input{width:160px;height:44px;accent-color:var(--amber)}#menu small{font-size:14px;line-height:1.4;color:#a9a597}#menu a{color:inherit}
+#load{place-content:center;justify-items:center;gap:16px;background:var(--night);transition:opacity 1s;text-align:center}#load h2{font-weight:700;font-size:26px}#load div{width:min(60vw,240px);height:4px;border-radius:2px;background:rgba(236,231,216,.16);overflow:hidden}#load i{display:block;height:100%;background:var(--enamel);transform:scaleX(0);transform-origin:left}#load p{max-width:32ch;color:#bdb8a9;font-size:16px}#load.bad div{display:none}
+@media (min-aspect-ratio:6/5){#title{justify-items:end;align-content:center;text-align:right;padding-right:calc(7vw + var(--r));background:linear-gradient(90deg,transparent 45%,rgba(5,8,14,.72))}}
+@media (orientation:landscape) and (max-height:520px){#hint{bottom:calc(58px + var(--b));width:min(44vw,400px);font-size:17px}#note{top:calc(12px + var(--t))}#title{align-content:end;padding-right:calc(22px + var(--r))}#intro{padding-bottom:calc(24px + var(--b))}#bCut{width:78px;height:78px;bottom:calc(22px + var(--b))}#bTorch{bottom:calc(20px + var(--b))}#bLamp{bottom:calc(112px + var(--b))}#end dl{margin:0}#dead,#end{gap:8px}}
+</style>
+<script type="importmap">{"imports":{"three":"./js/three.module.min.js"}}</script>
+</head>
+<body>
+<canvas id="c" aria-label="A walled garden at night"></canvas>
+<div id="pad"></div>
+<h1 class="sr">Keep Off the Grass</h1>
+
+<div id="hud">
+  <div id="top"><div id="pips" aria-hidden="true"></div><p id="goal"></p><p id="way"><svg viewBox="0 0 20 20" fill="#ffb454" aria-hidden="true"><path d="M10 1l6.5 17L10 14 3.500 18z"/></svg><b></b></p></div>
+  <button id="bMenu" aria-label="Menu"><svg viewBox="0 0 22 22" stroke="#ece7d8" stroke-width="2.4" stroke-linecap="round"><path d="M3 5h16M3 11h16M3 17h16"/></svg></button>
+  <p id="hint" role="status"></p>
+  <div id="note"><p></p></div>
+  <div id="warn"></div>
+  <div id="work"><i></i><span></span></div>
+  <div id="stick"><i></i></div><div id="rest"></div>
+  <button id="bCut" class="act" aria-label="Cut"><svg viewBox="0 0 40 40"><path d="M9 34l7-9"/><path d="M14.500 23.500l3.500 3"/><path d="M17 25C22 18 24 12 24 6c6 2 10 8 8.500 14-.8 3-3 5-5.500 5.500C23.500 26 20 25 17 25z"/></svg></button>
+  <button id="bTorch" class="act on" aria-label="Torch" aria-pressed="true"><svg viewBox="0 0 40 40"><path d="M14 8h12l-2.500 8h-7z"/><path d="M16.500 16h7v17h-7z"/><path d="M20 21v4"/><path d="M11 4l-2-2M20 3V0M29 4l2-2"/></svg></button>
+  <button id="bLamp" class="act" aria-label="Throw a lamp"><svg viewBox="0 0 40 40"><path d="M12 9c0-7 16-7 16 0"/><path d="M14 12h12l2 14H12z"/><path d="M11 26h18v7H11z"/><path d="M20 23c-3-2-1-5 0-7 1 2 3 5 0 7z"/></svg><b>2</b></button>
+  <div id="hp" aria-hidden="true"></div>
+</div>
+
+<section id="title" class="screen">
+  <p>Better in the dark, with headphones.</p>
+  <button id="bStart" class="plate">Begin</button>
+  <button id="bResume" class="plain" hidden>Carry on from last time</button>
+</section>
+<section id="intro" class="screen"><p></p></section>
+<section id="dead" class="screen"><h2></h2><p></p><button id="bAgain" class="plate">Try again</button></section>
+<section id="end" class="screen"><h2>You got out.</h2><p>From the lane you can see the whole valley. Every garden in it is lit.</p><dl></dl><button id="bEnd" class="plate">Back to the gate</button></section>
+<section id="menu" class="screen"><div class="scrolls">
+  <h2>Paused</h2>
+  <button id="bBack" class="plate">Carry on</button>
+  <div class="row"><span>Sound</span><button id="bSound"></button></div>
+  <label class="row"><span>Look speed</span><input id="sens" type="range" min=".4" max="2" step=".1"></label>
+  <label class="row"><span>Brightness</span><input id="bright" type="range" min=".6" max="2" step=".05"></label>
+  <div class="row"><span>Picture</span><span id="pic"><button data-q="auto">Auto</button><button data-q="high">Sharp</button><button data-q="low">Fast</button></span></div>
+  <button id="bQuit" class="plain">Start over</button>
+  <small>Plant, brick and stone scans from <a href="https://polyhaven.com">Poly Haven</a> (CC0).</small>
+</div></section>
+<section id="load" class="screen on"><h2>Keep Off the Grass</h2><div><i></i></div><p>Growing the garden</p></section>
+<script type="module" src="js/game.js"></script>
+</body>
+</html>
